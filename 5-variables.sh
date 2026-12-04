@@ -1,4 +1,4 @@
 #!bin/bash
 
 echo "please enter your username::"
-read username
+read usernameUsername entered is: Admin
