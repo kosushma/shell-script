@@ -31,29 +31,29 @@ VALIDATE(){
     fi
 }
 
- USAGE(){
-    echo -e "$R USAGE:: $N sudo sh 16-redirectors.sh package1, package2..."
-    exit 1
+#  USAGE(){
+#     echo -e "$R USAGE:: $N sudo sh 16-redirectors.sh package1, package2..." 
+#     exit 1
 
- }
+#  }
 
- if [ $# -eq 0 ]
- then
-    USAGE
-fi
+#  if [ $# -eq 0 ]
+#  then
+#     USAGE
+# fi
 
-echo "Script started executing at " $date"
-CHECK_ROOT
+# echo "Script started executing at: " $(date)" &>>$LOG_FILE
+ CHECK_ROOT
 
-for package in $@
-do
-   dnf list installed $package &>>$LOG_FILE
-   if [ $? -ne 0 ]
-   then
-        echo "$package is not installed.. going to install"  &>>$LOG_FILE
-        dnf install $package -y &>>$LOG_FILE
-        VALIDATE $? "Installing $package"
-   else
-        echo -e "$Y package is already installed... nothing to do $N" &>>$LOG_FILE
-   fi
-done
+# for package in $@
+# do
+#    dnf list installed $package &>>$LOG_FILE
+#    if [ $? -ne 0 ]
+#    then
+#         echo "$package is not installed.. going to install"  &>>$LOG_FILE
+#         dnf install $package -y &>>$LOG_FILE
+#         VALIDATE $? "Installing $package"
+#    else
+#         echo -e "$Y package is already installed... nothing to do $N" &>>$LOG_FILE
+#    fi
+# done
