@@ -2,8 +2,8 @@
 
 LOGS_FOLDER="/var/log/shell-script"
 SCRIPT_NAME=$(echo $0 | cut -d "." -f1)
-TIMESTAMP=$(date +%Y-%m-%d-%H-%)
-mkdir -p $LOGS_FOLDER
+TIMESTAMP=$(date +%Y-%m-%d-%H-%M-%S)
+mkdir -p "$LOGS_FOLDER"
 LOG_FILE="$LOGS_FOLDER/$SCRIPT_NAME-$TIMESTAMP.log"
 
 
@@ -17,7 +17,7 @@ CHECK_ROOT(){
     if [ $USERID -ne 0 ]
     then
         echo -e "$R Please run this script with root priveleges $N" &>>$LOG_FILE
-        exit1
+        exit 1
     fi
 }
 
@@ -44,9 +44,9 @@ VALIDATE(){
     USAGE
 fi
 
-echo "Script started executing at: " $(date)" &>>$LOG_FILE
+echo "Script started executing at: "$(date)" &>>$LOG_FILE
 
-for package in $@
+for package in "$@"
 do
    dnf list installed $package &>>$LOG_FILE
    if [ $? -ne 0 ]
