@@ -45,15 +45,15 @@ VALIDATE(){
 # echo "Script started executing at: " $(date)" &>>$LOG_FILE
  CHECK_ROOT
 
-# for package in $@
-# do
-#    dnf list installed $package &>>$LOG_FILE
-#    if [ $? -ne 0 ]
-#    then
-#         echo "$package is not installed.. going to install"  &>>$LOG_FILE
-#         dnf install $package -y &>>$LOG_FILE
-#         VALIDATE $? "Installing $package"
-#    else
-#         echo -e "$Y package is already installed... nothing to do $N" &>>$LOG_FILE
-#    fi
-# done
+for package in $@
+do
+   dnf list installed $package &>>$LOG_FILE
+   if [ $? -ne 0 ]
+   then
+        echo "$package is not installed.. going to install"  &>>$LOG_FILE
+        dnf install $package -y &>>$LOG_FILE
+        VALIDATE $? "Installing $package"
+   else
+        echo -e " package is already $Y installed... nothing to do $N" &>>$LOG_FILE
+   fi
+done
