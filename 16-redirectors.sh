@@ -6,7 +6,6 @@ TIMESTAMP=$(date +%Y-%m-%d-%H-%M-%S)
 mkdir -p "$LOGS_FOLDER"
 LOG_FILE="$LOGS_FOLDER/$SCRIPT_NAME-$TIMESTAMP.log"
 
-
 USERID=$(id -u)
 R="\e[31m"
 G="\e[32m"
@@ -16,7 +15,7 @@ Y="\e[33m"
 CHECK_ROOT(){
     if [ $USERID -ne 0 ]
     then
-        echo -e "$R Please run this script with root priveleges $N" &>>$LOG_FILE
+        echo -e "$R Please run this script with root priveleges $N" | tee -a $LOG_FILE
         exit 1
     fi
 }
@@ -24,10 +23,10 @@ CHECK_ROOT(){
 VALIDATE(){
     if [ $1 -ne 0 ]
     then
-        echo -e "$2 is... $R FAILED $N" &>>$LOG_FILE
+        echo -e "$2 is... $R FAILED $N" | tee -a $LOG_FILE
         exit 1
     else
-        echo -e "$2 is... $G Success $N" &>>$LOG_FILE
+        echo -e "$2 is... $G Success $N" | tee -a $LOG_FILE
     fi
 }
 
@@ -36,25 +35,24 @@ VALIDATE(){
     exit 1
 
  }
+echo "Script started executing at: $(date)" | tee -a $LOG_FILE
 
- CHECK_ROOT
+CHECK_ROOT
 
  if [ $# -eq 0 ]
  then
     USAGE
 fi
 
-echo "Script started executing at: $(date)" &>>$LOG_FILE
-
 for package in "$@"
 do
    dnf list installed $package &>>$LOG_FILE
    if [ $? -ne 0 ]
    then
-        echo "$package is not installed..going to install" &>>$LOG_FILE
+        echo "$package is not installed..going to install" tee -a $LOG_FILE
         dnf install $package -y &>>$LOG_FILE
         VALIDATE $? "Installing $package"
    else
-        echo -e "$package is already $Y installed...nothing to do $N" &>>$LOG_FILE
+        echo -e "$package is already $Y installed...nothing to do $N" tee -a $LOG_FILE
    fi
 done
