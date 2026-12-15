@@ -44,7 +44,7 @@ VALIDATE(){
     USAGE
 fi
 
-echo "Script started executing at: "$(date)" &>>$LOG_FILE
+echo "Script started executing at: $(date)" &>>$LOG_FILE
 
 for package in "$@"
 do
